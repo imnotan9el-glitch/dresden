@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Angel's Special Question</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Pacifico', cursive;
+        background: linear-gradient(135deg, #8B0000, #B22222);
+        color: #fff;
+        text-align: center;
+        padding: 50px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .screen {
+        display: none;
+        animation: fadeIn 0.5s;
+        z-index: 1;
+        position: relative;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        padding: 10px 25px;
+        margin: 15px;
+        font-size: 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.2s;
+        font-family: 'Pacifico', cursive;
+        z-index: 2;
+        position: relative;
+    }
+
+    #yesBtn, #yesBtn1, #nextBtn1, #nextBtn2, #playMusicBtn {
+        background-color: #FF69B4;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        color: #000;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 5s linear forwards;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="https://image2url.com/r2/default/audio/1772751560639-91bfa10f-d055-4ced-b96f-9b188a39afd3.mp3" loop></audio>
+
+<!-- Music Button -->
+<button id="playMusicBtn">🎵 Play Music</button>
+
+<div class="screen active" id="screen1">
+    <h1>Hey Dresden 💖</h1>
+    <p>Ever since we met, our energies just clicked, and I've been wanting to ask you something...</p>
+    <button id="nextBtn1">Next ➡️</button>
+</div>
+
+<div class="screen" id="screen2">
+    <h2>Will you be my Alpha Sigma to my cute Deku self? 😆</h2>
+    <button id="yesBtn1">Yes 😂</button>
+</div>
+
+<div class="screen" id="screen3">
+    <h2>Just kidding! 😏</h2>
+    <button id="nextBtn2">Next ➡️</button>
+</div>
+
+<div class="screen" id="screen4">
+    <h2>Will you be my girlfriend? 💕</h2>
+    <button id="yesBtn2">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+    <p id="response"></p>
+</div>
+
+<script>
+// Play music function
+const bgMusic = document.getElementById('bgMusic');
+const playMusicBtn = document.getElementById('playMusicBtn');
+playMusicBtn.addEventListener('click', () => {
+    bgMusic.volume = 0.3;
+    bgMusic.play().catch(() => console.log("Music autoplay blocked"));
+    playMusicBtn.style.display = 'none'; // hide button after clicking
+});
+
+// Multi-step screen navigation
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('nextBtn1').addEventListener('click', () => showScreen('screen2'));
+document.getElementById('yesBtn1').addEventListener('click', () => {
+    const laugh = new Audio('https://www.soundjay.com/human/laugh-01.mp3');
+    laugh.play();
+    showScreen('screen3');
+});
+document.getElementById('nextBtn2').addEventListener('click', () => showScreen('screen4'));
+
+// Floating hearts continuously
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// Final Yes button
+document.getElementById('yesBtn2').addEventListener('click', () => {
+    document.getElementById('response').textContent = "You just made me the happiest person ever! 💖";
+    document.getElementById('yesBtn2').style.display = 'none';
+    document.getElementById('noBtn').style.display = 'none';
+    for (let i = 0; i < 30; i++) setTimeout(createHeart, i * 100);
+});
+
+// No button dodge
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * 300;
+    const y = Math.random() * 100;
+    noBtn.style.position = 'relative';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+noBtn.addEventListener('click', () => {
+    document.getElementById('response').textContent = "I knew you’d say yes eventually 😉";
+});
+</script>
+
+</body>
+</html>
